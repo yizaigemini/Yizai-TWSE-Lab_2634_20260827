@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2634 漢翔 - 多因子動能分析報告</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft JhengHei","PingFang TC","Segoe UI",sans-serif; background:#f4f6fa; color:#2c3e50; line-height:1.65; transition: background 0.3s, color 0.3s; }
+  .wrap { max-width:980px; margin:0 auto; padding:24px 16px 60px; position:relative; }
+  header { position:relative; background:linear-gradient(135deg,#1a2a4a,#2c5aa0); color:#fff; border-radius:14px; padding:28px 30px; margin-bottom:20px; transition: all 0.3s; }
+  header h1 { font-size:24px; margin-bottom:6px; padding-right: 120px; }
+  header .sub { color:#cfe0ff; font-size:14px; }
+  .controls { position: absolute; top: 28px; right: 30px; display: flex; gap: 8px; }
+  .controls button { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .controls button:hover { background: rgba(255,255,255,0.4); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
+  .kpi { background:#fff; border-radius:12px; padding:16px 18px; box-shadow:0 1px 4px rgba(0,0,0,.06); transition: all 0.3s; }
+  .kpi .label { font-size:12px; color:#7f8c8d; transition: color 0.3s; }
+  .kpi .value { font-size:24px; font-weight:700; margin-top:2px; }
+  .kpi .note { font-size:11px; color:#95a5a6; transition: color 0.3s; }
+  .card { background:#fff; border-radius:12px; padding:22px 24px; margin-bottom:18px; box-shadow:0 1px 4px rgba(0,0,0,.06); transition: all 0.3s; }
+  .card h2 { font-size:18px; margin-bottom:14px; color:#1a2a4a; border-left:4px solid #2c5aa0; padding-left:10px; transition: color 0.3s; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#eef2f8; color:#34495e; text-align:left; padding:8px 10px; font-weight:600; transition: all 0.3s; }
+  td { padding:7px 10px; border-bottom:1px solid #eef0f4; transition: border-color 0.3s; }
+  tr:hover td { background:#f8fafd; }
+  ul { padding-left:22px; }
+  li { margin-bottom:6px; }
+  .foot { color:#95a5a6; font-size:12px; text-align:center; margin-top:24px; transition: color 0.3s; line-height:1.8; }
+  .highlight { color: #d64541; font-weight: bold; }
+  
+  /* Dark Mode Styles */
+  body.dark-mode { background: #121212; color: #e0e0e0; }
+  body.dark-mode .kpi, body.dark-mode .card { background: #1e1e1e; box-shadow: 0 1px 4px rgba(255,255,255,0.05); }
+  body.dark-mode header { background: linear-gradient(135deg,#0d1627,#1a3660); }
+  body.dark-mode .kpi .label, body.dark-mode .kpi .note { color: #888; }
+  body.dark-mode .card h2 { color: #cfe0ff; border-left-color: #5b8bdc; }
+  body.dark-mode th { background: #2c2c2c; color: #e0e0e0; }
+  body.dark-mode td { border-bottom-color: #333; }
+  body.dark-mode tr:hover td { background: #2a2a2a; }
+  body.dark-mode .foot { color: #777; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🚀 2634 漢翔 — 多因子動能分析報告</h1>
+    <div class="sub">分析日期: 2026-08-27 · 評級: 🟢 強勢動能股 (Top 20%)</div>
+    <div class="controls">
+      <button onclick="toggleTheme()" title="切換深色/淺色主題">🌗</button>
+      <button onclick="changeFontSize(-1)" title="縮小字型">A-</button>
+      <button onclick="changeFontSize(1)" title="放大字型">A+</button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">當前股價</div><div class="value">70.30</div><div class="note">新台幣 (TWD)</div></div>
+    <div class="kpi"><div class="label">動能總分</div><div class="value" style="color: #d64541">83.0</div><div class="note">滿分 100</div></div>
+    <div class="kpi"><div class="label">技術(30%)</div><div class="value">17.0</div><div class="note">🟡 震盪整理</div></div>
+    <div class="kpi"><div class="label">量能(20%)</div><div class="value">20.0</div><div class="note">🟢 爆量帶勁</div></div>
+    <div class="kpi"><div class="label">法人(25%)</div><div class="value">25.0</div><div class="note">🟢 法人重金鎖碼</div></div>
+    <div class="kpi"><div class="label">營收(25%)</div><div class="value">21.0</div><div class="note">🟢 業績高速成長</div></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 動能因子雷達評分</h2>
+    <table>
+      <tr><th>動能維度</th><th>權重</th><th>本股表現摘要</th><th>得分 / 滿分</th><th>評級</th></tr>
+      <tr><td>📈 技術價格動能</td><td>30%</td><td>多頭排列(股價>5MA>20MA>60MA); 低檔整理</td><td>17.0 / 30.0</td><td>🟡 震盪整理</td></tr>
+      <tr><td>📊 量能爆發動能</td><td>20%</td><td>爆量突破 (量比 20MA 2.2x); 高流動性 (日額>3,000萬)</td><td>20.0 / 20.0</td><td>🟢 爆量帶勁</td></tr>
+      <tr><td>🏛️ 法人籌碼動能</td><td>25%</td><td>投信強烈鎖碼(連4買, 買超2,680張); 土洋合買共振 (外資+投信齊買)</td><td>25.0 / 25.0</td><td>🟢 法人重金鎖碼</td></tr>
+      <tr><td>💰 營收成長動能</td><td>25%</td><td>營收強勁 YoY +20.0%; 月增加速 MoM +12.4%</td><td>21.0 / 25.0</td><td>🟢 業績高速成長</td></tr>
+      <tr><td><b>動能總分</b></td><td><b>100%</b></td><td><b>📈 偏多操作 / 逢回測均線支撐或突破頸線布局</b></td><td><b style="color: #d64541">83.0 / 100.0</b></td><td><b>🟢 強勢動能股 (Top 20%)</b></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ 買前風險與流動性掃描</h2>
+    <ul>
+      <li><b>注意股票</b>：✅ 正常</li>
+      <li><b>處置股票</b>：✅ 正常</li>
+      <li><b>停資停券</b>：✅ 正常</li>
+      <li><b>風控結論</b>：🟢 通過風控門檻</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🎯 進出場與風控計畫</h2>
+    <ul>
+      <li><b>建議進場</b>：70.30 元附近或回測 5MA(68.78元) 不破時分批進場</li>
+      <li><b>波段停利</b>：波段獲利 +15%~+25% (82.95元) 開始分批入袋</li>
+      <li><b>移動停利</b>：收盤價跌破 10 日均線 (67.40元) 啟動移動停利全數獲利了結</li>
+      <li><b class="highlight">嚴格停損：跌破 20MA (66.00元) 或虧損達 -7% (65.38元) 嚴格停損出場</b></li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    本報告由 Yizai-TWSE-Lab 自動產生，僅供量化研究與學術探討，不構成任何投資買賣建議。動能飆股波動劇烈，請嚴格執行停損紀律。<br>
+    資料來源：TWSE/TPEx 官方公開資訊 · <b>Made with ❤️ by 乙仔</b>
+  </div>
+</div>
+<script>
+  let zoomLevel = 1.0;
+  function changeFontSize(step) {
+    zoomLevel += step * 0.1;
+    if (zoomLevel < 0.8) zoomLevel = 0.8;
+    if (zoomLevel > 1.5) zoomLevel = 1.5;
+    document.body.style.zoom = zoomLevel;
+  }
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+  }
+</script>
+</body>
+</html>
